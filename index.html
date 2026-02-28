@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STACKD — Gourmet Smash Burgers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&family=Fraunces:ital,wght@1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div id="cursor"></div>
+
+  <!-- ===== PROMO BAR ===== -->
+  <div class="promo-bar">
+    🔥 FREE DELIVERY on orders over ₱500 — Use code <span>STACK10</span> for 10% off your first order!
+  </div>
+
+  <!-- ===== NAV ===== -->
+  <nav>
+    <div class="logo">STACK<span>D</span></div>
+    <ul class="nav-links">
+      <li><a href="#video-section">Our Signature</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#deals">Deals</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="cart-btn" id="cartBtn">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#video-section" onclick="closeMobile()">Our Signature</a>
+    <a href="#menu"          onclick="closeMobile()">Menu</a>
+    <a href="#deals"         onclick="closeMobile()">Deals</a>
+    <a href="#reviews"       onclick="closeMobile()">Reviews</a>
+    <a href="#about"         onclick="closeMobile()">About</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">🔥 Fresh • Hot • Legendary</div>
+      <h1>
+        BURGERS<br>BUILT TO<br>
+        <span class="italic">Obsess Over.</span>
+      </h1>
+      <p class="hero-desc">
+        Hand-pressed smash patties on toasted brioche. House-made sauces.
+        Ingredients so fresh they're practically still running.
+        This is not fast food — this is <em>a religion</em>.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-fire"    onclick="scrollToId('menu')">Order Now 🍔</button>
+        <button class="btn-outline" onclick="scrollToId('deals')">View Deals</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">4.9</div><div class="stat-label">★ Rating</div></div>
+        <div class="stat"><div class="stat-num">12K+</div><div class="stat-label">Orders</div></div>
+        <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Recipes</div></div>
+      </div>
+    </div>
+
+    <!-- BURGER LAYER ANIMATION -->
+    <div class="hero-right">
+      <div class="burger-animation">
+        <div class="burger-glow"></div>
+        <div class="burger-layer layer-bun-top">   <span>🫓</span></div>
+        <div class="burger-layer layer-lettuce">   <span>🥬</span></div>
+        <div class="burger-layer layer-tomato">    <span>🍅</span></div>
+        <div class="burger-layer layer-cheese">    <span>🧀</span></div>
+        <div class="burger-layer layer-patty">     <span>🥩</span></div>
+        <div class="burger-layer layer-onion">     <span>🧅</span></div>
+        <div class="burger-layer layer-bun-bottom"><span>🫓</span></div>
+        <div class="burger-label">
+          <div class="b-tag">Toasted Bun</div>
+          <div class="b-tag">Crisp Lettuce</div>
+          <div class="b-tag">Roma Tomato</div>
+          <div class="b-tag">Aged Cheddar</div>
+          <div class="b-tag">Smash Patty</div>
+          <div class="b-tag">Caramel Onion</div>
+          <div class="b-tag">Toasted Bun</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES STRIP -->
+  <div class="strip">
+    <div class="strip-item">⚡ 30-Min Delivery</div>
+    <div class="strip-item">🥩 Fresh Daily Beef</div>
+    <div class="strip-item">🌶️ House-Made Sauces</div>
+    <div class="strip-item">♻️ Eco Packaging</div>
+    <div class="strip-item">⭐ 4.9 / 5 Stars</div>
+  </div>
+
+  <!-- ===== VIDEO SECTION ===== -->
+  <!--
+    HOW TO ADD YOUR VIDEO:
+    Option A — Local video file:
+      Replace the src in <source> below with your file path, e.g. src="images/my-video.mp4"
+    Option B — YouTube embed:
+      Replace the entire <video> block with:
+      <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" ...></iframe>
+    Option C — Other platforms (Facebook, Vimeo):
+      Use their embed code inside .video-wrapper
+  -->
+  <section class="video-section" id="video-section">
+    <div class="video-inner">
+      <div class="video-text reveal">
+        <div class="tag">Watch Us Work</div>
+        <div class="section-title">THE ART OF<br>THE SMASH</div>
+        <p class="section-sub">
+          There's something magical about a 400-gram ball of fresh beef hitting a ripping-hot griddle.
+          Watch how every STACKD burger is made — no shortcuts, no reheats, no compromises.
+        </p>
+        <button class="btn-fire" onclick="scrollToId('menu')">See Our Menu →</button>
+      </div>
+
+      <div class="video-wrapper reveal">
+        <!-- ============================================================
+             REPLACE THIS BLOCK WITH YOUR OWN VIDEO
+             ============================================================ -->
+        <video
+          id="heroVideo"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="images/video-poster.jpg"
+        >
+          <!-- 
+            REPLACE src BELOW with your video file:
+            e.g. src="images/burger-video.mp4"
+          -->
+          <source src="images\vid.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+
+        <!-- This placeholder shows until you add a real video -->
+        <div class="video-placeholder" id="videoPlaceholder">
+          <div class="vp-icon">🎬</div>
+          <div class="vp-title">Add Your Video Here</div>
+          <div class="vp-hint">Open <code>index.html</code> and replace<br><code>YOUR_VIDEO_FILE.mp4</code> with your file path</div>
+        </div>
+        <!-- ============================================================ -->
+
+        <div class="video-badge">🔥 Made Fresh Daily</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU ===== -->
+  <section class="section" id="menu">
+    <div class="tag">The Lineup</div>
+    <div class="menu-header">
+      <div>
+        <div class="section-title">OUR MENU</div>
+        <p class="section-sub">Every burger is made to order — no shortcuts, no heat lamps.</p>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="classic">Classic</button>
+        <button class="filter-btn" data-filter="spicy">🌶 Spicy</button>
+        <button class="filter-btn" data-filter="special">Special</button>
+        <button class="filter-btn" data-filter="veggie">🌿 Veggie</button>
+      </div>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- ===== DEALS ===== -->
+  <div class="deal-section" id="deals">
+    <div class="tag" style="color:var(--gold)">Limited Time</div>
+    <h2 class="section-title" style="color:white">TODAY'S DEAL</h2>
+    <p class="section-sub" style="color:#aaa;margin:0 auto 2rem;max-width:450px;">
+      Double patty, double joy. Get our Signature Stack Meal for just ₱299 — that's 30% off. Ends tonight.
+    </p>
+    <div class="promo-code-box" onclick="copyCode()">
+      <div>
+        <div class="promo-code">STACK10</div>
+        <div class="copy-hint">Click to copy</div>
+      </div>
+    </div>
+    <div class="countdown">
+      <div class="cd-unit"><span class="cd-num" id="cd-h">00</span><span class="cd-lbl">Hours</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-m">00</span><span class="cd-lbl">Mins</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-s">00</span><span class="cd-lbl">Secs</span></div>
+    </div>
+  </div>
+
+  <!-- ===== REVIEWS ===== -->
+  <section class="section" id="reviews">
+    <div class="tag">What People Say</div>
+    <div class="section-title">REAL REVIEWS</div>
+    <p class="section-sub">From real humans who love real burgers. Unfiltered, unapologetic.</p>
+    <div class="reviews-grid" id="reviewsGrid"></div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section about-section" id="about">
+    <div class="tag" style="color:var(--gold)">Our Story</div>
+    <div class="section-title" style="color:white;margin-bottom:1rem">MADE WITH FIRE</div>
+    <p style="color:#aaa;max-width:580px;margin:0 auto 2rem;line-height:1.8;font-size:1rem;font-weight:600;">
+      STACKD started in 2020 as a backyard obsession — one griddle, one beef supplier,
+      and zero plans to stop. Today we serve thousands of customers weekly,
+      but every burger is still pressed like it's for a friend.
+    </p>
+    <div class="about-stats">
+      <div><div class="stat-num" style="color:var(--gold)">2020</div><div class="stat-label" style="color:#888">Founded</div></div>
+      <div><div class="stat-num" style="color:var(--gold)">3</div><div class="stat-label" style="color:#888">Branches</div></div>
+      <div><div class="stat-num" style="color:var(--gold)">100%</div><div class="stat-label" style="color:#888">Fresh Beef</div></div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="logo footer-logo">STACK<span>D</span></div>
+    <p>© 2025 STACKD Burgers — <span class="fire">Sample Website Only</span>. No actual orders are processed.</p>
+    <p class="footer-contact">📍 Quezon City, Metro Manila &nbsp;|&nbsp; 📞 (02) 8888-BURGER &nbsp;|&nbsp; 📧 hello@stackd.ph</p>
+  </footer>
+
+  <!-- ===== CART ===== -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-head">
+      <h3>🛒 Your Order</h3>
+      <button class="cart-close" onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cartContent" class="cart-content-wrap"></div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
